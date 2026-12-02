@@ -23,7 +23,7 @@ function runs(text, opts = {}) {
 }
 const P = (text, opts = {}) => new Paragraph({
   children: runs(text, opts),
-  alignment: opts.align || AlignmentType.THAI_DISTRIBUTE,
+  alignment: opts.align || AlignmentType.LEFT,
   indent: opts.noIndent ? undefined : { firstLine: 360 },
   spacing: { after: opts.after ?? 60, line: 260 },
   keepNext: opts.keepNext,
@@ -32,11 +32,11 @@ const H1 = (text) => new Paragraph({ heading: HeadingLevel.HEADING_1, children: 
 const H2 = (text) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text, font: FONT })] });
 const B = (text, level = 0) => new Paragraph({
   numbering: { reference: "bullets", level }, children: runs(text),
-  alignment: AlignmentType.THAI_DISTRIBUTE, spacing: { after: 40, line: 260 },
+  alignment: AlignmentType.LEFT, spacing: { after: 40, line: 260 },
 });
 const N = (text, ref) => new Paragraph({
   numbering: { reference: ref, level: 0 }, children: runs(text),
-  alignment: AlignmentType.THAI_DISTRIBUTE, spacing: { after: 40, line: 260 },
+  alignment: AlignmentType.LEFT, spacing: { after: 40, line: 260 },
 });
 const Caption = (text) => new Paragraph({
   children: runs(text, { size: SMALL, bold: false }), alignment: AlignmentType.CENTER,
